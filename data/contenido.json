@@ -1,0 +1,11 @@
+{
+  "logo": "img/logo.png",
+  "afiche": "img/afiche2.png",
+  "galeria": [
+    {
+      "tipo": "imagen",
+      "src": "img/afiche2.png",
+      "titulo": "Vacaciones de invierno"
+    }
+  ]
+}

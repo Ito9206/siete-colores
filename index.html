@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Siete Colores After School · Maipú</title>
   <meta name="description" content="After School y Jardín Infantil Siete Colores en Maipú, Santiago. Niños de 4 a 12 años, jornada mañana, tarde y completa.">
-  <link rel="icon" href="img/logo.png">
+  <link rel="icon" href="img/logo.png" id="favicon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
   <header class="nav" id="nav">
     <div class="container nav__inner">
       <a href="#inicio" class="nav__brand">
-        <img src="img/logo.png" alt="Siete Colores After School">
+        <img src="img/logo.png" alt="Siete Colores After School" data-logo>
         <span>Siete <b>Colores</b></span>
       </a>
       <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
@@ -59,7 +59,7 @@
         </div>
         <div class="hero__visual reveal">
           <div class="hero__card">
-            <img src="img/logo.png" alt="Logo Siete Colores: un pajarito sobre un lápiz verde">
+            <img src="img/logo.png" alt="Logo Siete Colores: un pajarito sobre un lápiz verde" data-logo>
           </div>
           <div class="float-tag float-tag--a">🎨 Talleres</div>
           <div class="float-tag float-tag--b">⚽ Actividades</div>
@@ -154,8 +154,8 @@
           </ul>
           <a href="#contacto" class="btn btn--light">Quiero inscribir a mi hijo/a</a>
         </div>
-        <button class="promo__poster" data-lightbox="img/afiche2.png" aria-label="Ver afiche en grande">
-          <img src="img/afiche2.png" alt="Afiche promoción vacaciones de invierno Siete Colores">
+        <button class="promo__poster" id="promoBtn" data-lightbox="img/afiche2.png" aria-label="Ver afiche en grande">
+          <img src="img/afiche2.png" id="promoImg" alt="Afiche promoción vacaciones de invierno Siete Colores">
         </button>
       </div>
     </section>
@@ -168,14 +168,12 @@
           <h2>Momentos de color</h2>
           <p>Mira el día a día de nuestros niños en Instagram.</p>
         </div>
-        <div class="gallery">
-          <button class="gallery__item gallery__item--big reveal" data-lightbox="img/afiche2.png" aria-label="Ver afiche">
+        <!-- El contenido de la galería se carga desde data/contenido.json (editable en admin.html) -->
+        <div class="gallery" id="gallery">
+          <button class="gallery__item gallery__item--big" data-lightbox="img/afiche2.png" aria-label="Ver afiche">
             <img src="img/afiche2.png" alt="Afiche vacaciones de invierno">
           </button>
-          <a class="gallery__item gallery__item--color reveal" style="--c: var(--orange)" href="https://instagram.com/afterschoolsietecolores" target="_blank" rel="noopener"><span>🎨</span>Talleres</a>
-          <a class="gallery__item gallery__item--color reveal" style="--c: var(--green)" href="https://instagram.com/afterschoolsietecolores" target="_blank" rel="noopener"><span>🌱</span>Huerto</a>
-          <a class="gallery__item gallery__item--color reveal" style="--c: var(--sky)" href="https://instagram.com/afterschoolsietecolores" target="_blank" rel="noopener"><span>⚽</span>Juegos</a>
-          <a class="gallery__item gallery__item--color reveal" style="--c: var(--amber)" href="https://instagram.com/afterschoolsietecolores" target="_blank" rel="noopener"><span>📸</span>@afterschoolsietecolores</a>
+          <a class="gallery__item gallery__item--color" style="--c: var(--amber)" href="https://instagram.com/afterschoolsietecolores" target="_blank" rel="noopener"><span>📸</span>@afterschoolsietecolores</a>
         </div>
       </div>
     </section>
@@ -241,7 +239,7 @@
     <div class="rainbow-bar"></div>
     <div class="container footer__inner">
       <div class="footer__brand">
-        <img src="img/logo.png" alt="">
+        <img src="img/logo.png" alt="" data-logo>
         <p>Siete Colores After School<br><small>Los Montescos 337, Maipú, Santiago · +56 9 4790 8009</small></p>
       </div>
       <nav class="footer__links">
@@ -262,7 +260,7 @@
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" hidden>
     <button class="lightbox__close" aria-label="Cerrar">×</button>
-    <img src="" alt="">
+    <div class="lightbox__body"></div>
   </div>
 
   <script src="script.js"></script>

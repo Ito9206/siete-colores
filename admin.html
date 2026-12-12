@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mantenedor · Siete Colores</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <section class="login" id="login" hidden>
+    <form class="card login__card" id="loginForm">
+      <img src="img/logo.png" alt="" class="login__logo">
+      <h1>Mantenedor</h1>
+      <p class="muted">Ingresa tu token de GitHub para administrar las imágenes y videos del sitio.</p>
+      <label class="field">Token de acceso
+        <input type="password" id="token" required autocomplete="off" placeholder="github_pat_...">
+      </label>
+      <label class="check"><input type="checkbox" id="remember"> Recordar en este equipo</label>
+      <button class="btn btn--primary btn--block" type="submit" id="loginBtn">Entrar</button>
+      <p class="error" id="loginError" hidden></p>
+      <details class="help">
+        <summary>¿Cómo obtengo el token?</summary>
+        <ol>
+          <li>Entra a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
+          <li><b>Token name:</b> Mantenedor Siete Colores. <b>Expiration:</b> la que prefieras.</li>
+          <li><b>Repository access:</b> <i>Only select repositories</i> → <b>siete-colores</b>.</li>
+          <li><b>Permissions → Repository permissions → Contents:</b> <i>Read and write</i>.</li>
+          <li>Presiona <b>Generate token</b> y copia el código (empieza con <code>github_pat_</code>).</li>
+        </ol>
+        <p class="muted">Guárdalo en un lugar seguro: quien tenga el token puede modificar el sitio.</p>
+      </details>
+    </form>
+  </section>
+
+  <!-- PANEL -->
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="topbar__brand"><img src="img/logo.png" alt=""> Mantenedor</div>
+      <div class="topbar__actions">
+        <a href="./" target="_blank" rel="noopener" class="btn btn--ghost">Ver sitio ↗</a>
+        <button id="logout" class="btn btn--ghost" type="button">Salir</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="card">
+        <h2>Imágenes principales</h2>
+        <div class="singles">
+          <div class="single" data-key="logo">
+            <div class="single__prev single__prev--logo"><img alt="Logo actual"></div>
+            <div>
+              <h3>Logo</h3>
+              <p class="muted">Aparece en el menú, la portada y el pie de página. Ideal: PNG cuadrado con fondo blanco.</p>
+              <label class="btn btn--ghost">Cambiar logo<input type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
+            </div>
+          </div>
+          <div class="single" data-key="afiche">
+            <div class="single__prev"><img alt="Afiche actual"></div>
+            <div>
+              <h3>Afiche de promoción</h3>
+              <p class="muted">Se muestra en la sección "Vacaciones de invierno".</p>
+              <label class="btn btn--ghost">Cambiar afiche<input type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__head">
+          <h2>Galería</h2>
+          <span class="muted" id="count"></span>
+        </div>
+        <p class="muted">La primera aparece en grande. Usa las flechas para cambiar el orden.</p>
+
+        <div class="add">
+          <label class="drop" id="drop">
+            <input type="file" id="addFiles" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm" multiple hidden>
+            <span class="drop__icon">📷 🎬</span>
+            <b>Agregar imágenes o videos</b>
+            <small>Haz clic o arrastra archivos aquí · Videos MP4 de hasta 90 MB</small>
+          </label>
+          <form class="yt" id="ytForm">
+            <label class="field">Video de YouTube
+              <input type="url" id="ytUrl" placeholder="https://www.youtube.com/watch?v=..." required>
+            </label>
+            <button class="btn btn--ghost" type="submit">Agregar video</button>
+          </form>
+        </div>
+
+        <div class="grid" id="grid"></div>
+      </section>
+    </main>
+
+    <div class="savebar" id="savebar" hidden>
+      <span id="saveMsg">Tienes cambios sin guardar</span>
+      <div class="savebar__btns">
+        <button class="btn btn--ghost" id="discard" type="button">Descartar</button>
+        <button class="btn btn--primary" id="save" type="button">Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
