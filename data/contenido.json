@@ -4,13 +4,13 @@
   "galeria": [
     {
       "tipo": "imagen",
-      "src": "img/afiche2.png",
-      "titulo": "Vacaciones de invierno"
+      "src": "media/mxjp4jx7-ahdri.png",
+      "titulo": "prueba"
     },
     {
       "tipo": "imagen",
-      "src": "media/mxjp4jx7-ahdri.png",
-      "titulo": ""
+      "src": "img/afiche2.png",
+      "titulo": "Vacaciones de invierno"
     }
   ]
 }
