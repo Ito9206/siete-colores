@@ -6,6 +6,11 @@
       "tipo": "imagen",
       "src": "img/afiche2.png",
       "titulo": "Vacaciones de invierno"
+    },
+    {
+      "tipo": "imagen",
+      "src": "media/mxjp4jx7-ahdri.png",
+      "titulo": ""
     }
   ]
 }
